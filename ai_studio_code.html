@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Hub - Unblocked Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎮 Arcade Hub</div>
+    <div class="controls">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search games..."
+        aria-label="Search games"
+      />
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="games-grid" class="games-grid"></div>
+    <p id="status-message" class="status-message hidden"></p>
+  </main>
+
+  <!-- Game Player Modal -->
+  <div id="game-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 id="modal-title">Game Title</h2>
+      <div class="modal-actions">
+        <button id="reload-btn" class="btn">↻ Reload</button>
+        <button id="fullscreen-btn" class="btn">⛶ Fullscreen</button>
+        <button id="close-btn" class="btn btn-danger">✕ Close</button>
+      </div>
+    </div>
+    <div class="iframe-container">
+      <iframe
+        id="game-frame"
+        src=""
+        frameborder="0"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
