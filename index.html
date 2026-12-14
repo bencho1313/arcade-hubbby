@@ -231,14 +231,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.9rem 1.65rem;
+      padding: 0.9rem 1.55rem;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--purple-500);
       background: rgba(139, 92, 246, 0.1);
       color: var(--text-primary);
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
       transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
@@ -327,7 +327,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .hero-visual {
@@ -1034,6 +1034,10 @@
             <span aria-hidden="true">📺</span>
             Watch YouTube
           </button>
+          <button id="web-proxy-btn" class="btn-secondary-glow" type="button">
+            <span aria-hidden="true">🌐</span>
+            TrickyBird
+          </button>
         </div>
       </div>
 
@@ -1157,7 +1161,7 @@
           </p>
         </div>
         <div class="about-stats">
-          <div class="stat-box"><span class="stat-number" id="stat-total-games">22+</span><span class="stat-label">Playable Games</span></div>
+          <div class="stat-box"><span class="stat-number" id="stat-total-games">23+</span><span class="stat-label">Playable Games</span></div>
           <div class="stat-box"><span class="stat-number">100%</span><span class="stat-label">Free & Instant</span></div>
           <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Downloads Needed</span></div>
         </div>
@@ -1211,9 +1215,30 @@
       controls: "Watch videos right inside Rubens Unblocked Games. If the site blocks embedding on your browser, click ↗ New Tab above."
     };
 
+    const TRICKYBIRD_APP = {
+      id: "trickybird-browser",
+      title: "TrickyBird Browser",
+      category: "Browser",
+      isApp: true,
+      url: "https://trickybird.com/",
+      controls: "Browse directly inside Rubens Unblocked Games. If TrickyBird blocks embedding on your browser, click ↗ New Tab above."
+    };
+
     // Easy to add more games: just append a new object to this list!
     // Supports: url (standard iframe), fetchHtmlUrl (CDN .xml/.html embeds), or builtin.
     const GAMES = [
+      {
+        id: "happy-wheels",
+        title: "Happy Wheels",
+        category: "Action",
+        tags: ["Action", "Arcade", "Racing"],
+        popular: true,
+        url: "https://games-online.io/game/HappyWheels/",
+        thumbnail: "",
+        art: "happywheels",
+        colors: ["#0369a1", "#38bdf8", "#facc15"],
+        controls: "Arrow keys to accelerate, brake, and lean. Space for primary action, Shift / Ctrl for secondary, Z to eject."
+      },
       {
         id: "subway-surfers",
         title: "Subway Surfers",
@@ -1281,7 +1306,7 @@
         title: "Dig Out of Prison",
         category: "Action",
         tags: ["Action", "Puzzle", "Arcade"],
-        popular: true,
+        popular: false,
         fetchHtmlUrl: "https://cdn.jsdelivr.net/gh/ftbaldana/zubli@10ff9d1/4.xml",
         url: "",
         thumbnail: "",
@@ -1514,6 +1539,7 @@
     const playNowBtn = document.getElementById("play-now-btn");
     const startPlayingBtn = document.getElementById("start-playing-btn");
     const watchYoutubeBtn = document.getElementById("watch-youtube-btn");
+    const webProxyBtn = document.getElementById("web-proxy-btn");
     const statTotalGames = document.getElementById("stat-total-games");
 
     const gameModal = document.getElementById("game-modal");
@@ -1559,6 +1585,7 @@
       const [c1, c2, c3] = game.colors || ["#2e1065", "#8b5cf6", "#38bdf8"];
       const art = game.art || "default";
       const patterns = {
+        happywheels: `<rect width="320" height="200" fill="url(#g)"/><path d="M0 154Q90 132 180 152T320 144V200H0Z" fill="#15803d"/><polygon points="228,154 246,120 264,154" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/><polygon points="262,154 280,120 298,154" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/><circle cx="102" cy="144" r="24" fill="#0f172a" stroke="#e2e8f0" stroke-width="5"/><circle cx="102" cy="144" r="9" fill="#94a3b8"/><circle cx="176" cy="144" r="24" fill="#0f172a" stroke="#e2e8f0" stroke-width="5"/><circle cx="176" cy="144" r="9" fill="#94a3b8"/><path d="M102 144L134 106H168L176 144M134 106L126 84" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="64" r="18" fill="#fde68a" stroke="#0f172a" stroke-width="3.5"/><path d="M118 60A18 18 0 0 1 154 60Z" fill="${c3}" stroke="#0f172a" stroke-width="3"/><circle cx="143" cy="66" r="2.8" fill="#0f172a"/>`,
         subway: `<rect width="320" height="200" fill="url(#g)"/><polygon points="94,46 226,46 310,200 10,200" fill="#1e293b"/><g stroke="#94a3b8" stroke-width="4"><line x1="126" y1="50" x2="54" y2="200"/><line x1="194" y1="50" x2="266" y2="200"/><line x1="160" y1="50" x2="160" y2="200" stroke-dasharray="12 10" stroke="#cbd5e1"/></g><rect x="28" y="64" width="66" height="84" rx="10" fill="#ef4444" stroke="#0f172a" stroke-width="4"/><rect x="38" y="76" width="46" height="24" rx="4" fill="#bae6fd"/><rect x="226" y="64" width="66" height="84" rx="10" fill="#22c55e" stroke="#0f172a" stroke-width="4"/><rect x="236" y="76" width="46" height="24" rx="4" fill="#bae6fd"/><circle cx="160" cy="116" r="10" fill="${c3}" stroke="#b45309" stroke-width="3"/><circle cx="160" cy="144" r="12" fill="${c3}" stroke="#b45309" stroke-width="3"/><ellipse cx="160" cy="176" rx="34" ry="11" fill="#ec4899" stroke="#ffffff" stroke-width="3"/>`,
         sans: `<rect width="320" height="200" fill="url(#g)"/><rect x="34" y="16" width="252" height="168" rx="8" fill="#050509" stroke="#ffffff" stroke-width="4"/><ellipse cx="160" cy="84" rx="46" ry="38" fill="#ffffff"/><rect x="128" y="100" width="64" height="26" rx="10" fill="#ffffff"/><circle cx="141" cy="80" r="11" fill="#050509"/><circle cx="179" cy="80" r="11" fill="#050509"/><circle cx="179" cy="80" r="7" fill="${c3}"/><circle cx="179" cy="80" r="3.5" fill="#ffffff"/><polygon points="154,96 160,88 166,96" fill="#050509"/><path d="M138 112Q160 124 182 112" fill="none" stroke="#050509" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="109" x2="150" y2="119" stroke="#050509" stroke-width="2.5"/><line x1="160" y1="110" x2="160" y2="120" stroke="#050509" stroke-width="2.5"/><line x1="170" y1="109" x2="170" y2="119" stroke="#050509" stroke-width="2.5"/><path d="M160 166L147 153A8 8 0 0 1 160 143A8 8 0 0 1 173 153Z" fill="#ef4444"/>`,
         retrobowl: `<rect width="320" height="200" fill="url(#g)"/><g stroke="rgba(255,255,255,0.45)" stroke-width="3"><line x1="64" y1="0" x2="64" y2="200"/><line x1="128" y1="0" x2="128" y2="200"/><line x1="192" y1="0" x2="192" y2="200"/><line x1="256" y1="0" x2="256" y2="200"/></g><path d="M222 18V76H278V18M250 76V118" fill="none" stroke="${c3}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-22 142 110)"><ellipse cx="142" cy="110" rx="56" ry="32" fill="#78350f" stroke="#ffffff" stroke-width="4"/><line x1="116" y1="110" x2="168" y2="110" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><line x1="126" y1="101" x2="126" y2="119" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><line x1="142" y1="100" x2="142" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><line x1="158" y1="101" x2="158" y2="119" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/></g>`,
@@ -1836,6 +1863,10 @@
 
     watchYoutubeBtn.addEventListener("click", () => {
       openGame(WATCH_YOUTUBE_APP);
+    });
+
+    webProxyBtn.addEventListener("click", () => {
+      openGame(TRICKYBIRD_APP);
     });
 
     favoriteBtn.addEventListener("click", () => {
